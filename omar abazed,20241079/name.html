@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>ما اسمك؟</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      direction: rtl;
+      background-color: #fff0f5;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #880e4f;
+      margin-bottom: 30px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 18px;
+      width: 250px;
+      border: 1px solid #cc6699;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    button {
+      background-color: #d81b60;
+      color: white;
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ad1457;
+    }
+
+    .greeting {
+      margin-top: 25px;
+      font-size: 22px;
+      color: #006600;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ما اسمك؟</h1>
+
+  <input type="text" id="nameInput" placeholder="اكتب اسمك هنا">
+  <br>
+  <button onclick="goToNextPage()">أرسل</button>
+
+  <div class="greeting" id="greeting"></div>
+
+  <script>
+    function goToNextPage() {
+      const name = document.getElementById("nameInput").value.trim().toLowerCase();
+      const greetingDiv = document.getElementById("greeting");
+
+      if (name === "") {
+        greetingDiv.innerText = "من فضلك اكتب اسمك أولًا 🌸";
+        return;
+      }
+
+      // خزّن الاسم لاستخدام لاحقًا
+      localStorage.setItem("studentName", name);
+
+      // تحقق إذا كان الاسم "راشد"
+      if (name === "راشد" || name === "rashed" || name === "rashid") {
+        window.location.href = "rh.html";
+      } else {
+        window.location.href = "tw.html";
+      }
+    }
+  </script>
+
+</body>
+</html>
